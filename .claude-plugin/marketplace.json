@@ -1,0 +1,16 @@
+{
+  "name": "arcanic-kit",
+  "owner": {
+    "name": "Arcanic Kit"
+  },
+  "description": "Claude Code plugins for Arcanic Kit, the building blocks for Clean Architecture, DDD and CQRS in .NET.",
+  "plugins": [
+    {
+      "name": "arcanic",
+      "source": "./plugins/arcanic",
+      "description": "Build .NET apps with Arcanic Kit: add features the kit's way (endpoint, validator, command or query, Result, repository and unit of work), start a project from a template, and migrate from MediatR or FluentValidation.",
+      "category": "development",
+      "tags": ["dotnet", "csharp", "clean-architecture", "cqrs", "ddd", "mediator", "minimal-api"]
+    }
+  ]
+}

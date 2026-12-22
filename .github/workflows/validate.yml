@@ -1,0 +1,34 @@
+name: Validate
+
+# Checks the marketplace and every plugin it lists: JSON syntax, required fields, each plugin's manifest, and the
+# frontmatter of its skills and agents. --strict fails on warnings too.
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 22
+
+    - name: Install Claude Code
+      run: npm install --global @anthropic-ai/claude-code
+
+    - name: Validate the marketplace
+      run: claude plugin validate . --strict
+
+    - name: Validate each plugin
+      run: |
+        for plugin in plugins/*/; do
+          echo "::group::$plugin"
+          claude plugin validate "$plugin" --strict
+          echo "::endgroup::"
+        done
