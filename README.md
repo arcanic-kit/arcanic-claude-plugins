@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/arcanic-kit/claude-plugins/main/plugins/arcanic/.claude-plugin/icon.png" alt="Arcanic Kit logo" width="140" />
+  <img src="https://raw.githubusercontent.com/arcanic-kit/arcanic-claude-plugins/main/plugins/arcanic/.claude-plugin/icon.png" alt="Arcanic Kit logo" width="140" />
 </p>
 
 <h1 align="center">Arcanic Kit plugins for Claude Code</h1>
@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/arcanic-kit/claude-plugins/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/arcanic-kit/claude-plugins/validate.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=Validate" alt="Validate" /></a>
+  <a href="https://github.com/arcanic-kit/arcanic-claude-plugins/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/arcanic-kit/arcanic-claude-plugins/validate.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=Validate" alt="Validate" /></a>
   <a href="https://code.claude.com"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code plugin" /></a>
   <a href="https://dotnet.microsoft.com"><img src="https://img.shields.io/badge/.NET-10%20%7C%2011-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 10 and 11" /></a>
-  <a href="https://github.com/arcanic-kit/claude-plugins/blob/main/LICENSE"><img src="https://img.shields.io/github/license/arcanic-kit/claude-plugins?style=for-the-badge&color=B026B5" alt="MIT license" /></a>
+  <a href="https://github.com/arcanic-kit/arcanic-claude-plugins/blob/main/LICENSE"><img src="https://img.shields.io/github/license/arcanic-kit/arcanic-claude-plugins?style=for-the-badge&color=B026B5" alt="MIT license" /></a>
 </p>
 
 <p align="center">
@@ -35,14 +35,14 @@
 Add the marketplace, then install **`arcanic`**, which brings the five library plugins with it. In Claude Code:
 
 ```
-/plugin marketplace add arcanic-kit/claude-plugins
+/plugin marketplace add arcanic-kit/arcanic-claude-plugins
 /plugin install arcanic@arcanic-kit
 ```
 
 Or from a terminal:
 
 ```bash
-claude plugin marketplace add arcanic-kit/claude-plugins
+claude plugin marketplace add arcanic-kit/arcanic-claude-plugins
 claude plugin install arcanic@arcanic-kit
 ```
 
@@ -58,7 +58,7 @@ To have Claude Code offer the plugins to everyone who opens your repository, com
 {
   "extraKnownMarketplaces": {
     "arcanic-kit": {
-      "source": { "source": "github", "repo": "arcanic-kit/claude-plugins" }
+      "source": { "source": "github", "repo": "arcanic-kit/arcanic-claude-plugins" }
     }
   },
   "enabledPlugins": {
@@ -124,9 +124,9 @@ See [CLAUDE.md](CLAUDE.md) for where each skill's content comes from and how to 
 
 ## 💬 Support
 
-- 🐛 [Report an issue](https://github.com/arcanic-kit/claude-plugins/issues)
+- 🐛 [Report an issue](https://github.com/arcanic-kit/arcanic-claude-plugins/issues)
 - 📖 [Library documentation](https://arcanic-kit.com)
 
 ## 📄 License
 
-MIT — see [LICENSE](https://github.com/arcanic-kit/claude-plugins/blob/main/LICENSE).
+MIT — see [LICENSE](https://github.com/arcanic-kit/arcanic-claude-plugins/blob/main/LICENSE).

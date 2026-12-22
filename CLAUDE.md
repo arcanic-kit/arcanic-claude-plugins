@@ -1,6 +1,6 @@
 # Arcanic Kit Claude Code plugins: guide for maintainers and agents
 
-This repository is a Claude Code **plugin marketplace** (`.claude-plugin/marketplace.json`) that hosts the plugins themselves under `plugins/`. Users add it with `/plugin marketplace add arcanic-kit/claude-plugins`.
+This repository is a Claude Code **plugin marketplace** (`.claude-plugin/marketplace.json`) that hosts the plugins themselves under `plugins/`. Users add it with `/plugin marketplace add arcanic-kit/arcanic-claude-plugins`.
 
 ## Layout
 
