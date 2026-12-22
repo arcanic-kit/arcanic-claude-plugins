@@ -1,10 +1,36 @@
-# Arcanic Kit plugins for Claude Code
+<p align="center">
+  <img src="https://raw.githubusercontent.com/arcanic-kit/claude-plugins/main/plugins/arcanic/.claude-plugin/icon.png" alt="Arcanic Kit logo" width="140" />
+</p>
 
-[Claude Code](https://code.claude.com) plugins for [Arcanic Kit](https://arcanic-kit.com), the building blocks for Clean Architecture, DDD and CQRS in .NET. Documentation: [arcanic-kit.com/docs/claude-code](https://arcanic-kit.com/docs/claude-code).
+<h1 align="center">Arcanic Kit plugins for Claude Code</h1>
 
-With the `arcanic` plugin, Claude writes code the way Arcanic Kit apps are built. An endpoint receives the request and a validator checks it. A command handler then changes the aggregate through a repository and returns a `Result`, and the endpoint turns that result into the right HTTP response. Claude also follows your app's architecture: vertical slice, clean architecture or modular monolith.
+<p align="center">
+  ✨ Teach <a href="https://code.claude.com">Claude Code</a> how <a href="https://github.com/arcanic-kit">Arcanic Kit</a> apps are built —<br />
+  features written the kit's way, in your project's architecture.
+</p>
 
-## Install
+<p align="center">
+  <a href="https://github.com/arcanic-kit/claude-plugins/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/arcanic-kit/claude-plugins/validate.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=Validate" alt="Validate" /></a>
+  <a href="https://code.claude.com"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code plugin" /></a>
+  <a href="https://dotnet.microsoft.com"><img src="https://img.shields.io/badge/.NET-10%20%7C%2011-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 10 and 11" /></a>
+  <a href="https://github.com/arcanic-kit/claude-plugins/blob/main/LICENSE"><img src="https://img.shields.io/github/license/arcanic-kit/claude-plugins?style=for-the-badge&color=B026B5" alt="MIT license" /></a>
+</p>
+
+<p align="center">
+  📖 Documentation: <a href="https://arcanic-kit.com/docs/claude-code">arcanic-kit.com/docs/claude-code</a>
+</p>
+
+## 🌟 Features
+
+- 🧩 **The kit's flow, every time**: an endpoint receives the request, a validator checks it, a command handler changes the aggregate through a repository and saves once, and the `Result` becomes the right HTTP response
+- 🏛️ **Your architecture**: recognizes a vertical slice, clean architecture or modular monolith solution, and copies the closest existing example
+- 🚀 **New projects in one request**: starts a Web API from one of the [templates](https://github.com/arcanic-kit/Templates), renamed to your project, building and passing its tests
+- 🔁 **Migrations**: moves a codebase from MediatR or FluentValidation to Arcanic Kit, step by step, building after each one
+- 📚 **Library know-how on demand**: a reference for each library, loaded only when your code uses it
+- 🕵️ **A reviewer agent**: checks your changes against the kit's conventions and reports each problem with its file and line
+- 🧭 **Your conventions first**: a project's own `AGENTS.md` or `CLAUDE.md` wins over the plugin's defaults
+
+## 📦 Installation
 
 In Claude Code:
 
@@ -20,11 +46,11 @@ claude plugin marketplace add arcanic-kit/claude-plugins
 claude plugin install arcanic@arcanic-kit
 ```
 
-Update later with `claude plugin update arcanic@arcanic-kit`, or turn on auto-update for the marketplace under `/plugin` → **Marketplaces**.
+Update later with `claude plugin update arcanic@arcanic-kit`, or turn on auto-update for the marketplace in `/plugin`, under **Marketplaces**.
 
-### For a team
+### 👥 For a team
 
-To have Claude Code offer the plugin to everyone who opens your repository, commit this in `.claude/settings.json` (projects started from a [template](https://github.com/arcanic-kit/Templates) already have it):
+To have Claude Code offer the plugin to everyone who opens your repository, commit this in `.claude/settings.json`. Projects started from a [template](https://github.com/arcanic-kit/Templates) already have it.
 
 ```json
 {
@@ -39,25 +65,23 @@ To have Claude Code offer the plugin to everyone who opens your repository, comm
 }
 ```
 
-## What's in the `arcanic` plugin
+## 🧰 What's in the plugin
 
 | Skill | Use it to |
 |---|---|
-| `/arcanic:add-feature` | Add a use case (endpoint, validator, command or query, domain rule, repository query, event, tests) in your app's architecture |
-| `/arcanic:new-project` | Start a new Web API from one of the [templates](https://github.com/arcanic-kit/Templates), renamed to your project |
-| `/arcanic:migrate-from-mediatr` | Move a codebase from MediatR to Arcanic.Mediator |
-| `/arcanic:migrate-from-fluentvalidation` | Move a codebase from FluentValidation to Arcanic.FluentValidation |
-| `arcanic:mediator`, `arcanic:result`, `arcanic:validation`, `arcanic:endpoints`, `arcanic:repository` | Library references Claude loads when your code uses the library |
+| ✨ `/arcanic:add-feature` | Add a use case (endpoint, validator, command or query, domain rule, repository query, event, tests) in your project's architecture |
+| 🚀 `/arcanic:new-project` | Start a new Web API from one of the [templates](https://github.com/arcanic-kit/Templates), renamed to your project |
+| 🔁 `/arcanic:migrate-from-mediatr` | Move a codebase from MediatR to Arcanic.Mediator |
+| 🔁 `/arcanic:migrate-from-fluentvalidation` | Move a codebase from FluentValidation to Arcanic.FluentValidation |
+| 📚 `arcanic:mediator`, `arcanic:result`, `arcanic:validation`, `arcanic:endpoints`, `arcanic:repository` | Library references Claude loads when your code uses the library |
 
-You don't have to type the skills: Claude picks them up when a request matches ("add an endpoint to cancel an order", "replace MediatR"). Type them to be explicit.
+You don't have to type the skills: Claude loads one when a request matches, such as "add an endpoint to cancel an order" or "replace MediatR". Type a skill's name to choose it yourself.
 
-The plugin also has an **`arcanic-reviewer`** agent. It reviews your changes against the kit's conventions: `Result` for expected failures, one save per command, events after the save, logic-free endpoints, and layer and module boundaries. Ask Claude to "review my changes with the arcanic-reviewer agent".
+> 🕵️ The **`arcanic-reviewer`** agent reviews your changes against the kit's conventions: a `Result` for expected failures, one save per command, events published after the save, endpoints without logic, and layer and module boundaries. Ask Claude to "review my changes with the arcanic-reviewer agent".
 
-If your project has an `AGENTS.md` or `CLAUDE.md` (every template has one), its conventions take precedence over the plugin's defaults.
+## 🛠️ Development
 
-## Develop
-
-Try a plugin without installing it:
+Try the plugin without installing it:
 
 ```bash
 claude --plugin-dir ./plugins/arcanic
@@ -70,18 +94,28 @@ claude plugin validate . --strict
 claude plugin validate ./plugins/arcanic --strict
 ```
 
-Repository layout:
+Bump `version` in `plugin.json` with every release, or users keep the version they have.
+
+## 📂 Repository layout
 
 ```
 .claude-plugin/marketplace.json     the marketplace: lists the plugins
 plugins/arcanic/
-  .claude-plugin/plugin.json        the plugin's manifest (name, version, description)
+  .claude-plugin/plugin.json        the plugin's manifest (name, version, description) and its icon
   skills/<skill>/SKILL.md           one folder per skill, with its references/ when it has some
   agents/<agent>.md                 subagents
+CLAUDE.md                           where each skill's content comes from, and how to keep it current
 ```
 
-Bump `version` in `plugin.json` with every release, or users stay on the version they have.
+## 🤝 Contributing
 
-## License
+See [CLAUDE.md](CLAUDE.md) for where each skill's content comes from and how to write one, and the organization's [contributing guide](https://github.com/arcanic-kit/.github/blob/main/CONTRIBUTING.md).
 
-[MIT](LICENSE)
+## 💬 Support
+
+- 🐛 [Report an issue](https://github.com/arcanic-kit/claude-plugins/issues)
+- 📖 [Library documentation](https://arcanic-kit.com)
+
+## 📄 License
+
+MIT — see [LICENSE](https://github.com/arcanic-kit/claude-plugins/blob/main/LICENSE).
