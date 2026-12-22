@@ -1,7 +1,7 @@
 {
   "name": "arcanic-result",
   "displayName": "Arcanic.Result",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Arcanic.Result for Claude Code: the Result pattern in .NET, with typed errors instead of exceptions for expected failures, chaining and multiple errors.",
   "author": {
     "name": "Arcanic Kit",

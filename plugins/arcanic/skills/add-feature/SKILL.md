@@ -2,7 +2,7 @@
 name: add-feature
 description: Add a use case to a .NET app built with Arcanic Kit, from its endpoint to its data access, in the app's own architecture (vertical slice, clean architecture or modular monolith). Covers commands, queries, endpoints, validators, domain rules, aggregates, events, cross-module queries and their tests.
 when_to_use: The user asks to add, implement or scaffold an endpoint, feature, use case, command, query, aggregate, entity, domain event or event handler in a project that references Arcanic.* NuGet packages (Arcanic.Mediator, Arcanic.Endpoints, Arcanic.Result, Arcanic.Repository, Arcanic.FluentValidation).
-argument-hint: <what the feature does, e.g. "cancel an order">
+argument-hint: [what the feature does, e.g. "cancel an order"]
 ---
 
 # Add a feature to an Arcanic Kit app

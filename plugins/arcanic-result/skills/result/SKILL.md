@@ -1,7 +1,7 @@
 ---
 name: result
-description: Arcanic.Result reference for the Result pattern in .NET. Return Result and Result<T> with typed Errors instead of throwing for expected failures, chain steps with Map, Bind, Ensure, Tap and Match, and combine several errors.
-when_to_use: Code uses or should use Arcanic.Result (Result, Result<T>, Error, ErrorType, Error.NotFound, Error.Conflict, Error.Validation, Match, Map, Bind, Result.Combine), or the user wants to replace exceptions for business failures with results, design an <Aggregate>Errors class, or turn results into HTTP responses.
+description: Arcanic.Result reference for the Result pattern in .NET. Return Result and Result of T with typed Errors instead of throwing for expected failures, chain steps with Map, Bind, Ensure, Tap and Match, and combine several errors.
+when_to_use: Code uses or should use Arcanic.Result (Result, generic Result of T, Error, ErrorType, Error.NotFound, Error.Conflict, Error.Validation, Match, Map, Bind, Result.Combine), or the user wants to replace exceptions for business failures with results, design an Errors class per aggregate (such as OrderErrors), or turn results into HTTP responses.
 ---
 
 # Arcanic.Result

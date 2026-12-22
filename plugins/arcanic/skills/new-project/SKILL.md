@@ -2,7 +2,7 @@
 name: new-project
 description: Start a new .NET Web API from an Arcanic Kit template (clean architecture, vertical slice or modular monolith), renamed to the user's project name, building and passing its tests.
 when_to_use: The user wants to create, start, bootstrap or scaffold a new .NET API, service or solution with Arcanic Kit, or asks which Arcanic architecture or template to pick.
-argument-hint: <project name> [clean-architecture | vertical-slice | modular-monolith]
+argument-hint: [project name] [clean-architecture | vertical-slice | modular-monolith]
 ---
 
 # Start a project from an Arcanic Kit template

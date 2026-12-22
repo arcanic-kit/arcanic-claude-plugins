@@ -1,7 +1,7 @@
 {
   "name": "arcanic",
   "displayName": "Arcanic Kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build .NET apps with Arcanic Kit: add features the kit's way (endpoint, validator, command or query, result, repository and unit of work) in your project's architecture, start a project from a template, and review changes against the kit's conventions. Installs the five library plugins with it.",
   "author": {
     "name": "Arcanic Kit",
