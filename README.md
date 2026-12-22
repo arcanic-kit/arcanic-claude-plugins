@@ -26,13 +26,13 @@
 - 🏛️ **Your architecture**: recognizes a vertical slice, clean architecture or modular monolith solution, and copies the closest existing example
 - 🚀 **New projects in one request**: starts a Web API from one of the [templates](https://github.com/arcanic-kit/Templates), renamed to your project, building and passing its tests
 - 🔁 **Migrations**: moves a codebase from MediatR or FluentValidation to Arcanic Kit, step by step, building after each one
-- 📚 **Library know-how on demand**: a reference for each library, loaded only when your code uses it
+- 📦 **One plugin per library**: install `arcanic` for the whole kit, or only the plugin of the library you use; each reference loads only when your code uses it
 - 🕵️ **A reviewer agent**: checks your changes against the kit's conventions and reports each problem with its file and line
 - 🧭 **Your conventions first**: a project's own `AGENTS.md` or `CLAUDE.md` wins over the plugin's defaults
 
 ## 📦 Installation
 
-In Claude Code:
+Add the marketplace, then install **`arcanic`**, which brings the five library plugins with it. In Claude Code:
 
 ```
 /plugin marketplace add arcanic-kit/claude-plugins
@@ -46,11 +46,13 @@ claude plugin marketplace add arcanic-kit/claude-plugins
 claude plugin install arcanic@arcanic-kit
 ```
 
+Using only one library? Install its plugin alone, for example `/plugin install arcanic-result@arcanic-kit`.
+
 Update later with `claude plugin update arcanic@arcanic-kit`, or turn on auto-update for the marketplace in `/plugin`, under **Marketplaces**.
 
 ### 👥 For a team
 
-To have Claude Code offer the plugin to everyone who opens your repository, commit this in `.claude/settings.json`. Projects started from a [template](https://github.com/arcanic-kit/Templates) already have it.
+To have Claude Code offer the plugins to everyone who opens your repository, commit this in `.claude/settings.json`. Projects started from a [template](https://github.com/arcanic-kit/Templates) already have it.
 
 ```json
 {
@@ -60,20 +62,28 @@ To have Claude Code offer the plugin to everyone who opens your repository, comm
     }
   },
   "enabledPlugins": {
-    "arcanic@arcanic-kit": true
+    "arcanic@arcanic-kit": true,
+    "arcanic-mediator@arcanic-kit": true,
+    "arcanic-result@arcanic-kit": true,
+    "arcanic-fluentvalidation@arcanic-kit": true,
+    "arcanic-endpoints@arcanic-kit": true,
+    "arcanic-repository@arcanic-kit": true
   }
 }
 ```
 
-## 🧰 What's in the plugin
+Keep only the library plugins your project uses, or only `arcanic` and the libraries it needs: `arcanic` depends on all five.
 
-| Skill | Use it to |
-|---|---|
-| ✨ `/arcanic:add-feature` | Add a use case (endpoint, validator, command or query, domain rule, repository query, event, tests) in your project's architecture |
-| 🚀 `/arcanic:new-project` | Start a new Web API from one of the [templates](https://github.com/arcanic-kit/Templates), renamed to your project |
-| 🔁 `/arcanic:migrate-from-mediatr` | Move a codebase from MediatR to Arcanic.Mediator |
-| 🔁 `/arcanic:migrate-from-fluentvalidation` | Move a codebase from FluentValidation to Arcanic.FluentValidation |
-| 📚 `arcanic:mediator`, `arcanic:result`, `arcanic:validation`, `arcanic:endpoints`, `arcanic:repository` | Library references Claude loads when your code uses the library |
+## 🧰 The plugins
+
+| Plugin | Skills | Use it to |
+|---|---|---|
+| ✨ **`arcanic`** | `/arcanic:add-feature`, `/arcanic:new-project`, the `arcanic-reviewer` agent | Add a use case in your project's architecture, start a Web API from a [template](https://github.com/arcanic-kit/Templates), and review changes against the kit's conventions. Installs the five plugins below |
+| 🧭 **`arcanic-mediator`** | `arcanic-mediator:mediator`, `/arcanic-mediator:migrate-from-mediatr` | Write commands, queries, events and pipeline behaviors, and move a codebase from MediatR |
+| ✅ **`arcanic-result`** | `arcanic-result:result` | Return `Result` and typed errors instead of throwing for expected failures |
+| 🛡️ **`arcanic-fluentvalidation`** | `arcanic-fluentvalidation:validation`, `/arcanic-fluentvalidation:migrate-from-fluentvalidation` | Write and test validators, and move a codebase from FluentValidation |
+| 🔌 **`arcanic-endpoints`** | `arcanic-endpoints:endpoints` | Declare REPR endpoints, groups, binding and responses on Minimal APIs |
+| 🗄️ **`arcanic-repository`** | `arcanic-repository:repository` | Persist aggregates through repositories and the unit of work, on EF Core or Dapper |
 
 You don't have to type the skills: Claude loads one when a request matches, such as "add an endpoint to cancel an order" or "replace MediatR". Type a skill's name to choose it yourself.
 
@@ -81,29 +91,30 @@ You don't have to type the skills: Claude loads one when a request matches, such
 
 ## 🛠️ Development
 
-Try the plugin without installing it:
+Try the plugins without installing them. `arcanic` needs its dependencies loaded next to it:
 
 ```bash
-claude --plugin-dir ./plugins/arcanic
+claude --plugin-dir ./plugins/arcanic --plugin-dir ./plugins/arcanic-mediator --plugin-dir ./plugins/arcanic-result \
+       --plugin-dir ./plugins/arcanic-fluentvalidation --plugin-dir ./plugins/arcanic-endpoints --plugin-dir ./plugins/arcanic-repository
 ```
 
 Edit a skill, then run `/reload-plugins` in the session. Validate before opening a pull request (CI runs the same commands):
 
 ```bash
 claude plugin validate . --strict
-claude plugin validate ./plugins/arcanic --strict
+for plugin in plugins/*/; do claude plugin validate "$plugin" --strict; done
 ```
 
-Bump `version` in `plugin.json` with every release, or users keep the version they have.
+Bump `version` in a plugin's `plugin.json` with every release of it, or users keep the version they have.
 
 ## 📂 Repository layout
 
 ```
-.claude-plugin/marketplace.json     the marketplace: lists the plugins
-plugins/arcanic/
-  .claude-plugin/plugin.json        the plugin's manifest (name, version, description) and its icon
+.claude-plugin/marketplace.json     the marketplace: lists the six plugins
+plugins/<plugin>/
+  .claude-plugin/plugin.json        the plugin's manifest (name, version, description, dependencies) and its icon
   skills/<skill>/SKILL.md           one folder per skill, with its references/ when it has some
-  agents/<agent>.md                 subagents
+  agents/<agent>.md                 subagents (arcanic only)
 CLAUDE.md                           where each skill's content comes from, and how to keep it current
 ```
 

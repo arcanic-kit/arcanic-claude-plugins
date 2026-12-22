@@ -62,5 +62,5 @@ Deciding command or query: a handler that writes (adds, updates, deletes, sends,
 
 ## 5. Related
 
-- A MediatR validation behavior built on FluentValidation: migrate the validators with `arcanic:migrate-from-fluentvalidation`. With Arcanic.Endpoints, `AddValidation()` can replace the behavior entirely.
-- To go further, handlers can return `Result` (`arcanic:result`) instead of throwing for expected failures. Suggest it, don't do it unasked.
+- A MediatR validation behavior built on FluentValidation: migrate the validators with `arcanic-fluentvalidation:migrate-from-fluentvalidation`. With Arcanic.Endpoints, `AddValidation()` can replace the behavior entirely.
+- To go further, handlers can return `Result` (`arcanic-result:result`) instead of throwing for expected failures. Suggest it, don't do it unasked.

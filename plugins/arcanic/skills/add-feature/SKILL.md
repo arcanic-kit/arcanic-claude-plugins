@@ -68,4 +68,4 @@ The architecture only decides **where each piece lives**.
 - Business rules in validators, endpoints or repositories.
 - Adding a package version to a `.csproj` when the solution uses central package management.
 
-For library details, see the `arcanic:mediator`, `arcanic:result`, `arcanic:endpoints`, `arcanic:validation` and `arcanic:repository` skills, or https://arcanic-kit.com/docs.
+For library details, see the `arcanic-mediator:mediator`, `arcanic-result:result`, `arcanic-endpoints:endpoints`, `arcanic-fluentvalidation:validation` and `arcanic-repository:repository` skills, or https://arcanic-kit.com/docs.

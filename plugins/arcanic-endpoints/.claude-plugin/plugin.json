@@ -1,0 +1,21 @@
+{
+  "name": "arcanic-endpoints",
+  "displayName": "Arcanic.Endpoints",
+  "version": "0.1.0",
+  "description": "Arcanic.Endpoints for Claude Code: the REPR pattern on ASP.NET Core Minimal APIs, with groups, binding, Result responses, validation, rate limiting and health endpoints.",
+  "author": {
+    "name": "Arcanic Kit",
+    "url": "https://arcanic-kit.com"
+  },
+  "homepage": "https://arcanic-kit.com/docs/endpoints/getting-started",
+  "repository": "https://github.com/arcanic-kit/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "dotnet",
+    "csharp",
+    "aspnetcore",
+    "minimal-api",
+    "repr",
+    "openapi"
+  ]
+}

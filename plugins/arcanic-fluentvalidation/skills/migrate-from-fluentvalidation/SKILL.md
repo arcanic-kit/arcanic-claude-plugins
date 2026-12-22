@@ -44,5 +44,5 @@ The API mirrors FluentValidation 12: validators, rules, messages, error codes, s
 
 ## Related
 
-- An ASP.NET Core app using a validation filter or a MediatR validation behavior: with Arcanic.Endpoints, `.AddValidation()` validates every request that has a validator. See `arcanic:endpoints`.
-- Migrating MediatR at the same time: `arcanic:migrate-from-mediatr`.
+- An ASP.NET Core app using a validation filter or a MediatR validation behavior: with Arcanic.Endpoints, `.AddValidation()` validates every request that has a validator. See `arcanic-endpoints:endpoints`.
+- Migrating MediatR at the same time: `arcanic-mediator:migrate-from-mediatr`.

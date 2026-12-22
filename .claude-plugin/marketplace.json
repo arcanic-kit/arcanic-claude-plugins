@@ -8,9 +8,73 @@
     {
       "name": "arcanic",
       "source": "./plugins/arcanic",
-      "description": "Build .NET apps with Arcanic Kit: add features the kit's way (endpoint, validator, command or query, Result, repository and unit of work), start a project from a template, and migrate from MediatR or FluentValidation.",
+      "description": "Build .NET apps with Arcanic Kit: add features the kit's way (endpoint, validator, command or query, result, repository and unit of work) in your project's architecture, start a project from a template, and review changes against the kit's conventions. Installs the five library plugins with it.",
       "category": "development",
-      "tags": ["dotnet", "csharp", "clean-architecture", "cqrs", "ddd", "mediator", "minimal-api"]
+      "tags": [
+        "dotnet",
+        "csharp",
+        "clean-architecture",
+        "cqrs",
+        "ddd",
+        "minimal-api"
+      ]
+    },
+    {
+      "name": "arcanic-mediator",
+      "source": "./plugins/arcanic-mediator",
+      "description": "Arcanic.Mediator for Claude Code: commands, queries, events, pipeline behaviors and pre/post handlers, and a step-by-step migration from MediatR.",
+      "category": "development",
+      "tags": [
+        "dotnet",
+        "csharp",
+        "mediator",
+        "cqrs"
+      ]
+    },
+    {
+      "name": "arcanic-result",
+      "source": "./plugins/arcanic-result",
+      "description": "Arcanic.Result for Claude Code: the Result pattern in .NET, with typed errors instead of exceptions for expected failures, chaining and multiple errors.",
+      "category": "development",
+      "tags": [
+        "dotnet",
+        "csharp",
+        "result-pattern"
+      ]
+    },
+    {
+      "name": "arcanic-fluentvalidation",
+      "source": "./plugins/arcanic-fluentvalidation",
+      "description": "Arcanic.FluentValidation for Claude Code: write, register and test validators, and migrate from the FluentValidation package.",
+      "category": "development",
+      "tags": [
+        "dotnet",
+        "csharp",
+        "validation"
+      ]
+    },
+    {
+      "name": "arcanic-endpoints",
+      "source": "./plugins/arcanic-endpoints",
+      "description": "Arcanic.Endpoints for Claude Code: the REPR pattern on ASP.NET Core Minimal APIs, with groups, binding, Result responses, validation, rate limiting and health endpoints.",
+      "category": "development",
+      "tags": [
+        "dotnet",
+        "csharp",
+        "minimal-api"
+      ]
+    },
+    {
+      "name": "arcanic-repository",
+      "source": "./plugins/arcanic-repository",
+      "description": "Arcanic.Repository for Claude Code: aggregate roots, write and read repositories, and the unit of work on EF Core, Dapper or both.",
+      "category": "development",
+      "tags": [
+        "dotnet",
+        "csharp",
+        "repository",
+        "ddd"
+      ]
     }
   ]
 }

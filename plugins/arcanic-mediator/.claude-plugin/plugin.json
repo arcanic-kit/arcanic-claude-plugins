@@ -1,0 +1,21 @@
+{
+  "name": "arcanic-mediator",
+  "displayName": "Arcanic.Mediator",
+  "version": "0.1.0",
+  "description": "Arcanic.Mediator for Claude Code: commands, queries, events, pipeline behaviors and pre/post handlers, and a step-by-step migration from MediatR.",
+  "author": {
+    "name": "Arcanic Kit",
+    "url": "https://arcanic-kit.com"
+  },
+  "homepage": "https://arcanic-kit.com/docs/mediator/getting-started",
+  "repository": "https://github.com/arcanic-kit/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "dotnet",
+    "csharp",
+    "mediator",
+    "cqrs",
+    "mediatr",
+    "pipeline-behaviors"
+  ]
+}

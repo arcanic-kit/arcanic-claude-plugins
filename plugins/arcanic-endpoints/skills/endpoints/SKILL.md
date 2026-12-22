@@ -1,7 +1,7 @@
 ---
 name: endpoints
 description: Arcanic.Endpoints reference for the REPR pattern (Request, Endpoint, Response) on ASP.NET Core Minimal APIs. Covers endpoint classes, groups, binding, the ApiResponse envelope or problem details, Result mapping, automatic validation, rate limiting, health endpoints, OpenTelemetry and testing.
-when_to_use: Code uses or should use Arcanic.Endpoints (IEndpoint, IEndpointGroup, IEndpointDefinition, InGroup, AddArcanicEndpoints, MapArcanicEndpoints, ApiResponse, AddResultMapping, AddValidation), or the user asks how to declare an HTTP endpoint, route, group, binding, response format, status code or OpenAPI metadata, or how to migrate hand-written Minimal API or controller endpoints. For a whole new use case, prefer arcanic:add-feature.
+when_to_use: Code uses or should use Arcanic.Endpoints (IEndpoint, IEndpointGroup, IEndpointDefinition, InGroup, AddArcanicEndpoints, MapArcanicEndpoints, ApiResponse, AddResultMapping, AddValidation), or the user asks how to declare an HTTP endpoint, route, group, binding, response format, status code or OpenAPI metadata, or how to migrate hand-written Minimal API or controller endpoints. For a whole new use case, prefer arcanic:add-feature from the arcanic plugin when it is installed.
 ---
 
 # Arcanic.Endpoints

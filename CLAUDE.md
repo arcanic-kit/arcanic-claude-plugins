@@ -5,9 +5,22 @@ This repository is a Claude Code **plugin marketplace** (`.claude-plugin/marketp
 ## Layout
 
 - `.claude-plugin/marketplace.json`: one entry per plugin, with a relative `source` (`./plugins/<name>`).
-- `plugins/arcanic/.claude-plugin/plugin.json`: the manifest. Only the manifest goes in `.claude-plugin/`; `skills/` and `agents/` sit at the plugin root.
-- `plugins/arcanic/skills/<name>/SKILL.md`: a skill, invoked as `/arcanic:<name>`. Supporting files go in its `references/` folder and are linked from `SKILL.md`.
+- `plugins/<plugin>/.claude-plugin/plugin.json`: the manifest, next to the plugin's `icon.png`. Only these go in `.claude-plugin/`; `skills/` and `agents/` sit at the plugin root.
+- `plugins/<plugin>/skills/<name>/SKILL.md`: a skill, invoked as `/<plugin>:<name>`. Supporting files go in its `references/` folder and are linked from `SKILL.md`.
 - `plugins/arcanic/agents/<name>.md`: a subagent.
+
+## The plugins
+
+| Plugin | Holds | Depends on |
+|---|---|---|
+| `arcanic` | What spans the kit: `add-feature`, `new-project`, the `arcanic-reviewer` agent | the five library plugins (bare names in `dependencies`, resolved in this marketplace) |
+| `arcanic-mediator` | `mediator`, `migrate-from-mediatr` | nothing |
+| `arcanic-result` | `result` | nothing |
+| `arcanic-fluentvalidation` | `validation`, `migrate-from-fluentvalidation` | nothing |
+| `arcanic-endpoints` | `endpoints` | nothing |
+| `arcanic-repository` | `repository` | nothing |
+
+A library plugin must work on its own: when a skill points to a skill of another plugin, it says which plugin, and that the skill is there only when that plugin is installed. Installing `arcanic` installs and enables its dependencies. A new library gets a plugin of its own, an entry in the marketplace, and a place in `arcanic`'s `dependencies`.
 
 ## Where the content comes from
 
@@ -22,7 +35,7 @@ The skills are written for people **using** the libraries, from these sources of
 | `migrate-from-fluentvalidation` | https://arcanic-kit.com/docs/fluentvalidation/migrating |
 | `arcanic-reviewer` agent | The "Conventions" and "Things to avoid" sections of the templates' `AGENTS.md` |
 
-When a library release changes its public API (a renamed method, a new registration call, a changed default), update the matching skill in the same release cycle and bump the plugin's `version`.
+When a library release changes its public API (a renamed method, a new registration call, a changed default), update the matching skill in the same release cycle and bump that plugin's `version`.
 
 ## Writing skills
 
@@ -36,10 +49,12 @@ When a library release changes its public API (a renamed method, a new registrat
 
 ```bash
 claude plugin validate . --strict
-claude plugin validate ./plugins/arcanic --strict
-claude --plugin-dir ./plugins/arcanic     # then try the skill on a copy of a template
+for plugin in plugins/*/; do claude plugin validate "$plugin" --strict; done
+# arcanic needs its dependencies loaded with it
+claude --plugin-dir ./plugins/arcanic --plugin-dir ./plugins/arcanic-mediator --plugin-dir ./plugins/arcanic-result \
+       --plugin-dir ./plugins/arcanic-fluentvalidation --plugin-dir ./plugins/arcanic-endpoints --plugin-dir ./plugins/arcanic-repository
 ```
 
 ## Releasing
 
-Bump `version` in `plugins/arcanic/.claude-plugin/plugin.json` (semver), merge to `main`, and tag `arcanic-v<version>`. Users without auto-update run `claude plugin update arcanic@arcanic-kit`. Never rename a published plugin.
+Bump `version` in the changed plugin's `plugin.json` (semver), merge to `main`, and tag `<plugin>--v<version>` (the tag form Claude Code resolves version constraints against, for example `arcanic-result--v0.2.0`). Users without auto-update run `claude plugin update <plugin>@arcanic-kit`. Never rename a published plugin.

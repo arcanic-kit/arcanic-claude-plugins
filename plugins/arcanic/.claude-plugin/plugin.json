@@ -2,13 +2,29 @@
   "name": "arcanic",
   "displayName": "Arcanic Kit",
   "version": "0.1.0",
-  "description": "Build .NET apps with Arcanic Kit (Mediator, Result, FluentValidation, Endpoints, Repository): add features in the app's architecture, start from a template, and migrate from MediatR or FluentValidation.",
+  "description": "Build .NET apps with Arcanic Kit: add features the kit's way (endpoint, validator, command or query, result, repository and unit of work) in your project's architecture, start a project from a template, and review changes against the kit's conventions. Installs the five library plugins with it.",
   "author": {
     "name": "Arcanic Kit",
     "url": "https://arcanic-kit.com"
   },
-  "homepage": "https://arcanic-kit.com",
+  "homepage": "https://arcanic-kit.com/docs/claude-code",
   "repository": "https://github.com/arcanic-kit/claude-plugins",
   "license": "MIT",
-  "keywords": ["dotnet", "csharp", "clean-architecture", "vertical-slice", "modular-monolith", "cqrs", "ddd", "mediator", "result-pattern", "repository", "minimal-api"]
+  "keywords": [
+    "dotnet",
+    "csharp",
+    "clean-architecture",
+    "vertical-slice",
+    "modular-monolith",
+    "cqrs",
+    "ddd",
+    "templates"
+  ],
+  "dependencies": [
+    "arcanic-mediator",
+    "arcanic-result",
+    "arcanic-fluentvalidation",
+    "arcanic-endpoints",
+    "arcanic-repository"
+  ]
 }

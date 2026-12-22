@@ -1,7 +1,7 @@
 ---
 name: validation
 description: Arcanic.FluentValidation reference for writing, registering and testing validators in .NET (AbstractValidator, RuleFor, built-in rules, conditions, nested and collection rules, async rules, TestValidate), and wiring them to endpoints or the mediator.
-when_to_use: Code uses or should use Arcanic.FluentValidation (AbstractValidator, RuleFor, RuleForEach, IValidator, AddArcanicFluentValidation, TestValidate), or the user asks to validate a request, command or model, or to test a validator. For moving off the original FluentValidation package, use arcanic:migrate-from-fluentvalidation.
+when_to_use: Code uses or should use Arcanic.FluentValidation (AbstractValidator, RuleFor, RuleForEach, IValidator, AddArcanicFluentValidation, TestValidate), or the user asks to validate a request, command or model, or to test a validator. For moving off the original FluentValidation package, use arcanic-fluentvalidation:migrate-from-fluentvalidation.
 ---
 
 # Arcanic.FluentValidation

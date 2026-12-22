@@ -1,7 +1,7 @@
 ---
 name: mediator
 description: Arcanic.Mediator reference for writing, registering and testing commands, queries, events, pipeline behaviors and pre/post handlers in .NET, with OpenTelemetry tracing.
-when_to_use: Code uses or should use Arcanic.Mediator (ICommand, IQuery, IEvent, ICommandHandler, IQueryHandler, IEventHandler, IMediator.SendAsync, IPublisher.PublishAsync, IPipelineBehavior, AddArcanicMediator), or the user asks how to dispatch messages, add a pipeline behavior, or trace handlers. For a whole new use case, prefer arcanic:add-feature.
+when_to_use: Code uses or should use Arcanic.Mediator (ICommand, IQuery, IEvent, ICommandHandler, IQueryHandler, IEventHandler, IMediator.SendAsync, IPublisher.PublishAsync, IPipelineBehavior, AddArcanicMediator), or the user asks how to dispatch messages, add a pipeline behavior, or trace handlers. For a whole new use case, prefer arcanic:add-feature from the arcanic plugin when it is installed.
 ---
 
 # Arcanic.Mediator
@@ -140,4 +140,4 @@ Test handlers directly by constructing them. Test endpoints with a substitute `I
 
 `AddTelemetry()` emits spans `Send {Message}`, `Publish {Event}`, `Behavior {Behavior}`, `PreHandle`/`PostHandle`/`Handle {Handler}`, and the histogram `arcanic.mediator.dispatch.duration`. The app's own OpenTelemetry setup chooses the exporter. Without the package: `AddSource("Arcanic.Mediator")` and `AddMeter("Arcanic.Mediator")`. `AddTelemetry(o => o.RecordExceptionMessages = false)` keeps user input out of telemetry.
 
-Coming from MediatR? Use `arcanic:migrate-from-mediatr`.
+Coming from MediatR? Use `arcanic-mediator:migrate-from-mediatr`.

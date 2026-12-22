@@ -1,0 +1,19 @@
+{
+  "name": "arcanic-fluentvalidation",
+  "displayName": "Arcanic.FluentValidation",
+  "version": "0.1.0",
+  "description": "Arcanic.FluentValidation for Claude Code: write, register and test validators, and migrate from the FluentValidation package.",
+  "author": {
+    "name": "Arcanic Kit",
+    "url": "https://arcanic-kit.com"
+  },
+  "homepage": "https://arcanic-kit.com/docs/fluentvalidation/getting-started",
+  "repository": "https://github.com/arcanic-kit/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "dotnet",
+    "csharp",
+    "validation",
+    "fluentvalidation"
+  ]
+}

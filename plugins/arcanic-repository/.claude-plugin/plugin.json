@@ -1,0 +1,22 @@
+{
+  "name": "arcanic-repository",
+  "displayName": "Arcanic.Repository",
+  "version": "0.1.0",
+  "description": "Arcanic.Repository for Claude Code: aggregate roots, write and read repositories, and the unit of work on EF Core, Dapper or both.",
+  "author": {
+    "name": "Arcanic Kit",
+    "url": "https://arcanic-kit.com"
+  },
+  "homepage": "https://arcanic-kit.com/docs/repository/getting-started",
+  "repository": "https://github.com/arcanic-kit/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "dotnet",
+    "csharp",
+    "repository",
+    "unit-of-work",
+    "ddd",
+    "efcore",
+    "dapper"
+  ]
+}

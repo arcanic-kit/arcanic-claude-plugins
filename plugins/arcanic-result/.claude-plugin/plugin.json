@@ -1,0 +1,20 @@
+{
+  "name": "arcanic-result",
+  "displayName": "Arcanic.Result",
+  "version": "0.1.0",
+  "description": "Arcanic.Result for Claude Code: the Result pattern in .NET, with typed errors instead of exceptions for expected failures, chaining and multiple errors.",
+  "author": {
+    "name": "Arcanic Kit",
+    "url": "https://arcanic-kit.com"
+  },
+  "homepage": "https://arcanic-kit.com/docs/result/getting-started",
+  "repository": "https://github.com/arcanic-kit/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "dotnet",
+    "csharp",
+    "result-pattern",
+    "error-handling",
+    "railway"
+  ]
+}
