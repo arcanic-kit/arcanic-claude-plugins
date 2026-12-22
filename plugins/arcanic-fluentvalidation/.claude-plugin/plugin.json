@@ -8,7 +8,7 @@
     "url": "https://arcanic-kit.com"
   },
   "homepage": "https://arcanic-kit.com/docs/fluentvalidation/getting-started",
-  "repository": "https://github.com/arcanic-kit/claude-plugins",
+  "repository": "https://github.com/arcanic-kit/arcanic-claude-plugins",
   "license": "MIT",
   "keywords": [
     "dotnet",
